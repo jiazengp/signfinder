@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.4 (Minecraft 26.4.1)
+
+- Updated to Minecraft 26.4.1
+- Updated Fabric API, Mod Menu, and Cloth Config
+- Migrated rendering to the 26.4 pipeline builder and render-pass layouts
+
 ## v1.3.3 (Minecraft 26.3)
 
 - Updated to Minecraft 26.3

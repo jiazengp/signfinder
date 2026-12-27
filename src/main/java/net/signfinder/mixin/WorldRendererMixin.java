@@ -22,11 +22,10 @@ public abstract class WorldRendererMixin implements AutoCloseable
 	private LevelRenderState levelRenderState;
 	
 	@Inject(at = @At("RETURN"),
-		method = "render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZZ)V")
+		method = "render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V")
 	private void onRender(GraphicsResourceAllocator allocator,
 		boolean renderBlockOutline, CameraRenderState cameraState,
-		GpuBufferSlice gpuBufferSlice, org.joml.Vector4f vector4f,
-		boolean shouldRenderSky, boolean consistentDepthRequired,
+		GpuBufferSlice gpuBufferSlice, boolean consistentDepthRequired,
 		CallbackInfo ci)
 	{
 		PoseStack matrixStack = new PoseStack();

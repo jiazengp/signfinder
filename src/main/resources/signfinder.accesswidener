@@ -2,5 +2,5 @@ accessWidener	v1	official
 accessible	class	net/minecraft/client/gui/components/OptionsList$Entry
 accessible	field	net/minecraft/client/gui/screens/Screen	renderables	Ljava/util/List;
 accessible	field	net/minecraft/client/gui/screens/TitleScreen	fading	Z
-accessible	field	net/minecraft/client/gui/components/CycleButton	name	Lnet/minecraft/network/chat/Component;
+accessible	field	net/minecraft/client/gui/components/AbstractCycleButton	name	Lnet/minecraft/network/chat/Component;
 accessible	field	net/minecraft/client/gui/components/OptionsList$Entry	children	Ljava/util/List;

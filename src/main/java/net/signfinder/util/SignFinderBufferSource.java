@@ -11,6 +11,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.renderpearl.api.commands.RenderPass;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
@@ -54,6 +55,7 @@ public final class SignFinderBufferSource
 			
 			try(RenderPass renderPass = RenderSystem.getDevice()
 				.createCommandEncoder().createRenderPass(() -> "SignFinder",
+					RenderPassLayouts.COLOR_DEPTH,
 					renderTarget.getColorTextureView(), Optional.empty(),
 					renderTarget.getDepthTextureView(), OptionalDouble.empty()))
 			{

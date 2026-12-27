@@ -1,15 +1,14 @@
 package net.signfinder.rendering;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline.Snippet;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
-import net.minecraft.client.renderer.RenderPipelines;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.resources.Identifier;
-import java.util.Optional;
 
 public enum SignFinderPipelines
 {
@@ -18,8 +17,10 @@ public enum SignFinderPipelines
 	/**
 	 * Similar to the RENDERTYPE_LINES Snippet, but without fog.
 	 */
-	public static final Snippet FOGLESS_LINES_SNIPPET = RenderPipeline
-		.builder(RenderPipelines.LINES_SNIPPET)
+	public static final Snippet FOGLESS_LINES_SNIPPET = RenderPipeline.builder()
+		.withBindGroupLayout(BindGroupLayouts.GLOBALS)
+		.withBindGroupLayout(BindGroupLayouts.PROJECTION)
+		.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
 		.withVertexShader(Identifier.parse("signfinder:core/fogless_lines"))
 		.withFragmentShader(Identifier.parse("signfinder:core/fogless_lines"))
 		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
@@ -31,35 +32,44 @@ public enum SignFinderPipelines
 	/**
 	 * Similar to the LINES ShaderPipeline, but with no fog.
 	 */
-	public static final RenderPipeline DEPTH_TEST_LINES =
-		RenderPipelines.register(RenderPipeline.builder(FOGLESS_LINES_SNIPPET)
-			.withLocation(
-				Identifier.parse("signfinder:pipeline/depth_test_lines"))
-			.withDepthStencilState(DepthStencilState.DEFAULT).build());
+	public static final RenderPipeline DEPTH_TEST_LINES = RenderPipeline
+		.builder(FOGLESS_LINES_SNIPPET)
+		.withLocation(Identifier.parse("signfinder:pipeline/depth_test_lines"))
+		.withDepthStencilState(DepthStencilState.DEFAULT).build();
 	
 	/**
 	 * Similar to the LINES ShaderPipeline, but with no depth test or fog.
 	 */
 	public static final RenderPipeline ESP_LINES =
-		RenderPipelines.register(RenderPipeline.builder(FOGLESS_LINES_SNIPPET)
+		RenderPipeline.builder(FOGLESS_LINES_SNIPPET)
 			.withLocation(Identifier.parse("signfinder:pipeline/esp_lines"))
-			.withDepthStencilState(Optional.empty()).build());
+			.build();
+	
+	private static final Snippet QUADS_SNIPPET = RenderPipeline.builder()
+		.withBindGroupLayout(BindGroupLayouts.GLOBALS)
+		.withBindGroupLayout(BindGroupLayouts.PROJECTION)
+		.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+		.withVertexShader("core/position_color")
+		.withFragmentShader("core/position_color")
+		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+		.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+		.withPrimitiveTopology(PrimitiveTopology.QUADS).buildSnippet();
 	
 	/**
 	 * Similar to the DEBUG_QUADS ShaderPipeline, but with culling enabled.
 	 */
-	public static final RenderPipeline QUADS = RenderPipelines
-		.register(RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+	public static final RenderPipeline QUADS =
+		RenderPipeline.builder(QUADS_SNIPPET)
 			.withLocation(Identifier.parse("signfinder:pipeline/quads"))
 			.withDepthStencilState(DepthStencilState.DEFAULT).withCull(true)
-			.build());
+			.build();
 	
 	/**
 	 * Similar to the DEBUG_QUADS ShaderPipeline, but with culling enabled
 	 * and no depth test.
 	 */
-	public static final RenderPipeline ESP_QUADS = RenderPipelines
-		.register(RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
+	public static final RenderPipeline ESP_QUADS =
+		RenderPipeline.builder(QUADS_SNIPPET)
 			.withLocation(Identifier.parse("signfinder:pipeline/esp_quads"))
-			.withDepthStencilState(Optional.empty()).withCull(true).build());
+			.withCull(true).build();
 }
