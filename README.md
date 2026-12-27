@@ -16,9 +16,9 @@ This mod is designed to help players locate signs or item frames containing spec
 
 ## Requirements
 
-- Minecraft >=26.1.0 <26.3.0
-- Fabric Loader >=0.19.0
-- Fabric API >=0.152.0+26.1
+- Minecraft >=26.3.0 <26.4.0
+- Fabric Loader >=0.20.1
+- Fabric API >=0.170.0+26.3
 - Java >=25
 
 ## Usage

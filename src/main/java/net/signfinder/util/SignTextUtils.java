@@ -4,6 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 
 public enum SignTextUtils
 {
@@ -11,10 +13,11 @@ public enum SignTextUtils
 	public static String getSignText(SignBlockEntity sign,
 		boolean caseSensitive)
 	{
+		SignText frontText = sign.getText(SignTextSlot.FRONT);
 		String[] lines = new String[4];
 		for(int i = 0; i < 4; i++)
 		{
-			Component component = sign.getFrontText().getMessage(i, false);
+			Component component = frontText.getMessages(false).get(i);
 			String line = component.getString();
 			
 			lines[i] = caseSensitive ? line : line.toLowerCase();
@@ -39,10 +42,11 @@ public enum SignTextUtils
 	
 	public static String[] getSignTextArray(SignBlockEntity sign)
 	{
+		SignText frontText = sign.getText(SignTextSlot.FRONT);
 		String[] lines = new String[4];
 		for(int i = 0; i < 4; i++)
 		{
-			Component text = sign.getFrontText().getMessage(i, false);
+			Component text = frontText.getMessages(false).get(i);
 			lines[i] = text.getString();
 		}
 		return lines;

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.3 (Minecraft 26.3)
+
+- Updated to Minecraft 26.3
+- Updated Fabric Loader, Fabric API, Mod Menu, Cloth Config, and Fabric Loom
+- Migrated rendering to the RenderPearl pipeline and render-pass APIs
+
 ## v1.3.2 (Minecraft 26.2)
 
 - Updated to Minecraft 26.2

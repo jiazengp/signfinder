@@ -1,7 +1,6 @@
 package net.signfinder.rendering;
 
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
@@ -13,7 +12,6 @@ public final class SignFinderRenderLayers
 	public static final RenderType LINES = RenderType.create("signfinder:lines",
 		RenderSetup.builder(SignFinderPipelines.DEPTH_TEST_LINES)
 			.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-			.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 			.createRenderSetup());
 	
 	/**
@@ -24,7 +22,6 @@ public final class SignFinderRenderLayers
 		RenderType.create("signfinder:esp_lines",
 			RenderSetup.builder(SignFinderPipelines.ESP_LINES)
 				.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-				.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 				.createRenderSetup());
 	
 	/**
