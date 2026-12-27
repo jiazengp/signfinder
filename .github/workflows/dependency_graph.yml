@@ -3,13 +3,14 @@ name: Update Gradle Dependency Graph
 on:
   push:
     branches:
-      # Submitting dependency graph reports on non-default branches does nothing
       - "main"
+      - "26.*"
     tags-ignore:
       - "**"
     paths:
       - "gradle**"
       - "*.gradle"
+      - ".github/workflows/dependency_graph.yml"
   workflow_dispatch:
 
 permissions:
