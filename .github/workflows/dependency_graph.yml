@@ -17,6 +17,7 @@ permissions:
   # Needed by the dependency-submission action.
   contents: write
 
+# GitHub-managed auto submission is disabled because it always runs Gradle on Java 21.
 jobs:
   dependency_graph:
     runs-on: ubuntu-latest
